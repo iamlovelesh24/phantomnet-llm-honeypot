@@ -6,13 +6,13 @@ Member 3 provides the synthetic SQL deception engine, ten-minute session context
 
 ## Test Commands
 
-Run the existing Member 3 tests:
+Run the repository test suite:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-The telemetry service has focused tests for event persistence, session filtering, result limits, health reporting, and input validation:
+Run the focused telemetry tests:
 
 ```bash
 python -m unittest tests.test_telemetry_service -v
@@ -37,21 +37,33 @@ Events include event ID, session ID, UTC timestamp, event type, action, scenario
 
 The SQL engine uses synthetic data and permits only its supported read-only SELECT syntax. Telemetry and context storage are local SQLite components. This implementation is intended for authorized defensive research and isolated demonstrations; do not connect it to production databases or real credentials.
 
-## Verification Result (1 December 2026)
+## Verification History
 
-The local Member 3 checkout was synchronized from `origin/feature/member3-telemetry` using a fast-forward pull.
+### 1 December 2026 — local Member 3 verification
 
-The following checks completed successfully in the local checkout:
+The contributor's local terminal showed:
 
 - `python -m unittest discover -s tests -v`: 16 tests passed.
 - `python -m unittest tests.test_telemetry_service -v`: 6 telemetry tests passed.
-- `python -m py_compile database/database.py database/models.py database/sql_engine.py context/vector_store.py telemetry/service.py`: completed without reported errors.
+- The documented Member 3 `py_compile` command completed without reported errors.
 
-These are local verification results shown in the developer's terminal. They are not a GitHub Actions result.
+These are local results, not GitHub Actions results.
+
+### 2 December 2026 — full-suite import failure and repair
+
+A later full-suite run showed two test-module import errors. Both traced to `llm/model.py` importing the optional `ollama` package at module import time. This prevented offline filesystem tests from importing the file generator when Ollama was not installed.
+
+The branch repair:
+
+- Defers importing `ollama` until `generate()` is actually called.
+- Raises a clear installation message if LLM generation is requested without the Ollama Python client.
+- Declares `ollama>=0.4.7` in `requirements.txt`.
+
+The repair has been committed to `feature/member3-telemetry`. Re-run the test commands above on the updated branch; no claim of a post-fix test pass or GitHub Actions pass is made here until those checks have actually run.
 
 ## Integration Status
 
-Member 3's branch is `feature/member3-telemetry`. Pull request #4 targets `main` and remains open and unmerged. GitHub currently reports the pull request as not mergeable; the branch integration conflict/status must be resolved and rechecked before merging.
+Member 3's branch is `feature/member3-telemetry`. Pull request #4 targets `main` and remains the integration path. Confirm the current pull request mergeability and required checks in GitHub before merging.
 
 ## Member 4 Handoff
 
