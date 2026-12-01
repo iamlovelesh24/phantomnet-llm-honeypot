@@ -4,3 +4,6 @@ chromadb>=1.0.0
 
 # Local LLM client used by llm/model.py.
 ollama>=0.4.7
+
+# Local dashboard live event transport.
+websockets>=12,<14

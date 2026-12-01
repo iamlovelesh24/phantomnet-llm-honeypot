@@ -51,7 +51,7 @@ def capture_activity(
         scenario=behavior["category"],
         risk_level=behavior["risk_level"],
         risk_score=behavior["score"],
-        response={"accepted": True, "synthetic": True},
+        response={"accepted": True, "synthetic": True, "metadata": safe_metadata},
     )
 
 

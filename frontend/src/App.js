@@ -1,5 +1,5 @@
 const $ = (id) => document.getElementById(id);
-const state = { events: [], socket: null, reconnectTimer: null };
+const state = { events: [], totalEvents: 0, socket: null, reconnectTimer: null };
 const activityLabels = {
   port_scan: "Port scan", host_discovery: "Host discovery", file_discovery: "File discovery",
   service_enumeration: "Service enumeration", credential_probing: "Credential probing",
@@ -11,7 +11,7 @@ const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => 
 const shortSession = (value) => value.length > 17 ? value.slice(0, 8) + "…" + value.slice(-5) : value;
 function render() {
   const events = state.events;
-  $("metric-events").textContent = events.length;
+  $("metric-events").textContent = state.totalEvents;
   $("metric-high").textContent = events.filter(e => ["high","critical"].includes(String(e.risk_level).toLowerCase())).length;
   $("metric-sessions").textContent = new Set(events.map(e => e.session_id)).size;
   $("event-count").textContent = `${events.length} events shown`;
@@ -26,6 +26,7 @@ async function loadSnapshot() {
   if (!healthResponse.ok || !eventsResponse.ok) throw new Error("Dashboard API is unavailable");
   const health = await healthResponse.json(), payload = await eventsResponse.json();
   state.events = payload.events || [];
+  state.totalEvents = health.event_count ?? state.events.length;
   $("metric-status").textContent = health.status === "ready" ? "READY" : "CHECK";
   $("metric-database").textContent = health.database || "SQLite";
   render();
@@ -44,7 +45,9 @@ function connectLive() {
       const packet = JSON.parse(message.data);
       if (packet.type === "snapshot") state.events = packet.events || [];
       if (packet.type === "event") {
+        const isNew = !state.events.some(e => e.event_id === packet.event.event_id);
         state.events = [packet.event, ...state.events.filter(e => e.event_id !== packet.event.event_id)].slice(0, 100);
+        if (isNew) state.totalEvents += 1;
       }
       render();
     } catch (error) { console.warn("Ignored malformed telemetry message", error); }
