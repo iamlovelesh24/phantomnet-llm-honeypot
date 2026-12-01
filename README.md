@@ -307,13 +307,13 @@ The full automated test suite passed 88 tests, and the final prompt consistency 
 
 ## 10. Contributors
 
-
 Developed as part of the Infotact Solutions Generative AI Internship.
 
+- Member 1: LLM Integration and Evaluation.
+- Member 2: Generative FUSE Filesystem and Deception Shell.
+- Member 3: Synthetic SQL, Session Context, and Persistent Telemetry.
+- Member 4: Network Monitoring and Dashboard Integration.
 
-\- Member 1: LLM Integration and Evaluation.
-
-\- Member 2: Generative FUSE Filesystem and Deception Shell.
 
 
 ## 11. Disclaimer
