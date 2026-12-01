@@ -18,8 +18,9 @@ function render() {
   $("events-body").innerHTML = events.length ? events.map(event => {
     const risk = String(event.risk_level || "unknown").toLowerCase();
     const time = event.timestamp ? new Date(event.timestamp).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"UTC"}) : "—";
-    return `<tr><td>${escapeHtml(time)}</td><td>${escapeHtml(activityLabels[event.action] || event.action || event.event_type)}</td><td title="${escapeHtml(event.session_id)}">${escapeHtml(shortSession(event.session_id || ""))}</td><td><span class="risk risk-${escapeHtml(risk)}">${escapeHtml(risk)}</span></td><td>${escapeHtml(event.risk_score ?? "—")}</td></tr>`;
-  }).join("") : '<tr><td colspan="5" class="empty">No telemetry yet. Record a synthetic demo event above.</td></tr>';
+    const behavior = event.metadata?.behavior || {};
+    return `<tr><td>${escapeHtml(time)}</td><td>${escapeHtml(activityLabels[event.action] || event.action || event.event_type)}</td><td title="${escapeHtml(event.session_id)}">${escapeHtml(shortSession(event.session_id || ""))}</td><td><span class="risk risk-${escapeHtml(risk)}">${escapeHtml(risk)}</span></td><td>${escapeHtml(event.risk_score ?? "—")}</td><td>${escapeHtml(behavior.skill_level || "—")}</td><td>${escapeHtml(behavior.likely_objective || "—")}</td></tr>`;
+  }).join("") : '<tr><td colspan="7" class="empty">No telemetry yet. Record a synthetic demo event above.</td></tr>';
 }
 async function loadSnapshot() {
   const [healthResponse, eventsResponse] = await Promise.all([fetch("/api/health"), fetch("/api/events?limit=100")]);
