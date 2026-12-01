@@ -1,0 +1,5 @@
+# Optional ChromaDB experiment only.
+# The current ContextStore implementation remains SQLite-backed and does not
+# import or require ChromaDB. Install this separately only when working on
+# the ChromaDB adapter; use Python 3.11 for the repository's tested setup.
+chromadb>=1.0.0
