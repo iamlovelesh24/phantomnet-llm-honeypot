@@ -28,7 +28,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
 
     def log_message(self, format: str, *args: object) -> None:
         # Avoid logging user-supplied request strings in the demo console.
-        print("PhantomNet dashboard:", format % args)
+        return None
 
     def _json(self, status: int, payload: dict) -> None:
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
