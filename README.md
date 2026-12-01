@@ -90,6 +90,18 @@ The system includes:
 \- Windows compatibility.
 
 
+### Member 3 — SQL, Session Context & Telemetry
+
+- Synthetic, read-only SQL deception engine for employees, payroll, departments, projects, and tickets.
+- Ten-minute, session-isolated context storage using SQLite.
+- Persistent SQLite telemetry with event recording, retrieval, and health reporting.
+- Unit tests and integration handoff documentation.
+
+### Member 4 — Network & Dashboard Integration
+
+- Network monitoring and dashboard integration scaffolding.
+- Frontend and WebSocket integration entry points for the team demonstration.
+
 ## 4. Repository Structure
 
 
