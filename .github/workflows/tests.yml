@@ -35,11 +35,14 @@ jobs:
       - name: Run full test suite
         run: python -m pytest -q
 
-      - name: Compile Member 3 modules
+      - name: Compile application and integration modules
         run: >-
           python -m py_compile
+          analysis/behavior.py
           database/database.py
           database/models.py
           database/sql_engine.py
           context/vector_store.py
           telemetry/service.py
+          network/interceptor.py
+          integration/websocket.py
