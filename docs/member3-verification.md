@@ -47,11 +47,11 @@ The following checks completed successfully in the local checkout:
 - `python -m unittest tests.test_telemetry_service -v`: 6 telemetry tests passed.
 - `python -m py_compile database/database.py database/models.py database/sql_engine.py context/vector_store.py telemetry/service.py`: completed without reported errors.
 
-These are local verification results shown in the developer's terminal. They are not a GitHub Actions result.
+These are local verification results shown in the developer's terminal. They are not a GitHub Actions result. No GitHub Actions workflow run was returned for the integration commit.
 
 ## Integration Status
 
-Member 3's branch is `feature/member3-telemetry`. Pull request #4 targets `main` and remains open and unmerged. GitHub currently reports the pull request as not mergeable; the branch integration conflict/status must be resolved and rechecked before merging.
+Member 3's branch is `feature/member3-telemetry`. Pull request #4 was merged into `main` on 1 December 2026 (merge commit `6c081c3b1dace5c0f2900561d51c9dbc73954c18`). The integration retained both Member 2's synthetic `secret_keys.txt` filesystem scenario and Member 3's telemetry scenario definitions. The `.gitignore` also retains the Python environment exclusions and ignores local SQLite database files.
 
 ## Member 4 Handoff
 
