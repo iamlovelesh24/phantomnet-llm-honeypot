@@ -1,3 +1,4 @@
+
 from ollama import chat
 
 from llm.guardrails import validate_input, validate_output, safety_message
@@ -12,45 +13,48 @@ def generate(
     system: str | None = None,
     context: dict | None = None,
 ) -> str:
-    """
-    Generate a response from the local PhantomNet LLM.
 
-    Uses Ollama with a locally hosted Qwen2.5 7B model,
-    applies PhantomNet safety guardrails, and optionally
-    includes structured contextual information.
-    """
-
+    # Validate user input before sending it to the LLM.
     if not validate_input(prompt):
         return safety_message()
 
     messages = []
 
+    # Add the system prompt.
     if system:
         messages.append({
             "role": "system",
-            "content": system
+            "content": system,
         })
 
+    # Add contextual information.
     if context:
         context_text = build_context(context)
 
         messages.append({
             "role": "system",
-            "content": context_text
+            "content": context_text,
         })
 
+    # Add the user prompt.
     messages.append({
         "role": "user",
-        "content": prompt
+        "content": prompt,
     })
 
+    # Generate a deterministic response using Ollama.
     response = chat(
         model=MODEL_NAME,
-        messages=messages
+        messages=messages,
+        options={
+            "temperature": 0,
+            "seed": 42,
+        },
     )
 
     content = response["message"]["content"]
 
+    # Validate generated output before returning it.
     if not validate_output(content):
         return safety_message()
 
