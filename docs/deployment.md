@@ -2,7 +2,7 @@
 
 ## Scope and readiness
 
-This guide runs the integrated local demonstration: the synthetic SQL/filesystem components, SQLite session context and telemetry, heuristic behavior scoring, HTTP dashboard API, and WebSocket event stream. It is **not** a production deployment guide. The network module currently adapts explicitly supplied synthetic activity labels; it does not capture packets, redirect traffic, or implement eBPF/iptables routing. The dashboard is a lightweight browser JavaScript UI, not a React build.
+This guide runs the integrated local demonstration: synthetic SQL/filesystem components, SQLite session context and telemetry, heuristic behavior scoring, local HTTP dashboard API, and WebSocket event stream. It is **not** a production deployment guide. The network module currently adapts explicitly supplied synthetic activity labels; it does not capture packets, redirect traffic, or implement eBPF/iptables routing. The dashboard is a lightweight browser JavaScript UI, not a React build.
 
 The local dashboard is the safest submission/demo path. Do not expose it to a public interface.
 
@@ -10,9 +10,9 @@ The local dashboard is the safest submission/demo path. Do not expose it to a pu
 
 - Use Python 3.11 for the reproducible environment; this is the version configured in GitHub Actions.
 - Git.
-- Ollama and the Qwen2.5 7B model only for LLM-backed generation.
+- Ollama and Qwen2.5 7B only for LLM-backed generation.
 - FUSE requires a supported Linux/macOS FUSE environment. On Windows, use WSL2 with an appropriate FUSE setup for mount demonstrations; the HTTP dashboard/API runs natively on Windows.
-- The optional ChromaDB dependency may fail to resolve on very new Python versions when no compatible `onnxruntime` wheel is published. The current context implementation uses SQLite and does not require ChromaDB.
+- The core requirements file deliberately excludes ChromaDB so a local demo does not fail on unsupported `onnxruntime` wheels. `requirements-vector.txt` is an optional development dependency only; a ChromaDB adapter is not yet integrated.
 
 ## 1. Get the latest code
 
@@ -52,7 +52,7 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt pytest
 ```
 
-Run each command separately. Do not append `python -m pytest -q` to the pip command. The repository's CI targets Python 3.11; Python 3.15 is not a verified environment.
+Run each command separately. Do not append `python -m pytest -q` to the pip command. Python 3.15 is not the CI-tested environment; use Python 3.11 for the submission run.
 
 ## 3. Verify
 
@@ -69,7 +69,7 @@ A successful compile command prints no output and exits with status zero. Run th
 python -m integration.websocket
 ```
 
-Open **http://127.0.0.1:8765**. The HTTP API uses port 8765 and WebSocket uses port 8766. Keep the terminal open; stop with Ctrl+C.
+Open **http://127.0.0.1:8765**. The API uses port 8765 and WebSocket uses port 8766. Keep the terminal open; stop with Ctrl+C.
 
 The service binds to loopback (`127.0.0.1`) by default. Optional environment variables are `PHANTOMNET_HOST`, `PHANTOMNET_HTTP_PORT`, and `PHANTOMNET_WS_PORT`. Keep the host on loopback for the demo.
 
