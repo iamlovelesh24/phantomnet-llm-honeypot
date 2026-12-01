@@ -6,6 +6,7 @@ on:
       - main
       - feature/member3-telemetry
       - fix/member3-ollama-import
+      - feature/member3-dashboard-deployment
   pull_request:
     branches:
       - main

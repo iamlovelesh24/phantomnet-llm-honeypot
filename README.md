@@ -1,4 +1,4 @@
-﻿
+
 # PhantomNet: Generative Cyber-Deception
 
 
@@ -323,3 +323,16 @@ PhantomNet is an experimental cyber-deception project intended for controlled re
 
 
 It uses fictional organizational data and synthetic content. It is not intended to access, expose, or interact with real credentials, private records, or production systems.
+
+## 12. Local Dashboard and Live Telemetry
+
+Install the Python dependencies and start the local dashboard:
+
+```bash
+python -m pip install -r requirements.txt
+python -m integration.websocket
+```
+
+Open http://127.0.0.1:8765. The dashboard displays recent SQLite telemetry and receives live updates over WebSocket port 8766. Use the built-in simulator to record allowlisted synthetic activities without requiring Ollama or a mounted FUSE filesystem.
+
+Run `python -m pytest -q` before presenting the build as verified. The dashboard binds to loopback by default and is an unauthenticated demonstration service; do not expose it publicly. See [docs/dashboard.md](docs/dashboard.md) and [docs/deployment.md](docs/deployment.md) for the API contract, setup, and security boundary.
