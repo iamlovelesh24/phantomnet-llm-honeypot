@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from deception.behavior import analyze_behavior
+from analysis.behavior import analyze_behavior
 from telemetry.service import record_event
 
 
@@ -24,12 +24,7 @@ def capture_activity(
     action: str | None = None,
     metadata: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Classify and persist one allowlisted, synthetic activity.
-
-    Raises ValueError for unknown activities or malformed input. Metadata is
-    limited to a small JSON-compatible mapping; callers must never pass
-    passwords, tokens, packet payloads, or other secrets.
-    """
+    """Classify and persist one allowlisted, synthetic activity."""
     if not isinstance(activity, str) or activity.strip().lower() not in ALLOWED_ACTIVITIES:
         raise ValueError("activity is not in the PhantomNet demo allowlist")
     if not isinstance(session_id, str) or not session_id.strip() or len(session_id) > 80:
