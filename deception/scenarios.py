@@ -1,8 +1,9 @@
 """
-PhantomNet synthetic deception scenarios.
+PhantomNet deception scenarios.
 
 Combines Member 2's synthetic filesystem content with Member 3's
-telemetry scenario definitions. No real credentials are used.
+telemetry scenario definitions. All values are synthetic and for
+isolated defensive demonstrations only.
 """
 
 SECRET_KEYS_SCENARIO = {
@@ -60,7 +61,7 @@ DECEPTION_SCENARIOS = {
 
 
 def get_scenario(name: str):
-    """Return synthetic file contents by filename or a telemetry scenario by name."""
+    """Return synthetic file contents or a named telemetry scenario."""
     if name == SECRET_KEYS_SCENARIO["filename"]:
         return SECRET_KEYS_SCENARIO["content"]
     return DECEPTION_SCENARIOS.get(name)
