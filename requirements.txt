@@ -1,3 +1,6 @@
 # Optional vector-store integration.
 # SQLite is the guaranteed local fallback.
 chromadb>=1.0.0
+
+# Local LLM client used by llm/model.py.
+ollama>=0.4.7
