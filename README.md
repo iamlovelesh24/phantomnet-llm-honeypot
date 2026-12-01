@@ -1,338 +1,48 @@
-
 # PhantomNet: Generative Cyber-Deception
 
+An LLM-powered honeypot and cyber-deception demonstration environment developed as part of the Infotact Solutions Generative AI internship.
 
-An LLM-powered honeypot and cyber-deception environment developed as part of the Infotact Solutions Generative AI internship.
+PhantomNet simulates the fictional NexusCore organization using local LLM generation, synthetic filesystem content, a read-only SQL deception engine, session context, persistent telemetry, and a local analyst dashboard.
 
+## Project modules
 
-PhantomNet combines a locally hosted Large Language Model (LLM), a fictional corporate environment, and a generative deception filesystem to create realistic synthetic content for controlled cybersecurity research and evaluation.
+- **Member 1 — LLM, lore and prompts:** Ollama/Qwen2.5 integration, fictional company lore, prompt templates, context-aware generation, safety guardrails and consistency evaluation.
+- **Member 2 — Generative filesystem:** read-only FUSE filesystem, synthetic file generation, deception scenarios and path sandboxing.
+- **Member 3 — SQL, context and telemetry:** synthetic read-only SQL, SQLite session context with a 10-minute TTL, and persistent SQLite telemetry.
+- **Member 4 — Dashboard and behavior analysis:** local HTTP/WebSocket dashboard, allowlisted synthetic activity adapter, heuristic skill/objective assessment and integration documentation.
 
+## Quick start (local dashboard)
 
-## 1. Project Overview
-
-
-PhantomNet simulates a fictional organization called NexusCore.
-
-
-The system includes:
-
-\- Local LLM-based response generation.
-
-\- Fictional corporate lore and structured context.
-
-\- Context-aware prompt engineering.
-
-\- Input and output safety guardrails.
-
-\- Generative virtual filesystem.
-
-\- Synthetic files and deception scenarios.
-
-\- Prompt consistency and filesystem safety evaluation.
-
-
-## 2. Technology Stack
-
-
-| Component | Technology |
-
-|---|---|
-
-| Language | Python |
-
-| LLM | Qwen2.5 7B |
-
-| Runtime | Ollama |
-
-| Filesystem | FUSE |
-
-| Testing | pytest |
-
-| Version Control | Git and GitHub |
-
-
-## 3. System Architecture
-
-
-### Member 1 Ã¢â‚¬â€œ LLM Integration
-
-
-\- Local Ollama and Qwen2.5 7B integration.
-
-\- NexusCore fictional company lore.
-
-\- System and content prompt engineering.
-
-\- Context-aware response generation.
-
-\- Input and output safety guardrails.
-
-\- Prompt consistency evaluation.
-
-\- LLM testing and evaluation.
-
-
-### Member 2 Ã¢â‚¬â€œ Generative FUSE Filesystem
-
-
-\- Generative virtual filesystem.
-
-\- Synthetic file and directory generation.
-
-\- Path validation and sandbox protection.
-
-\- Read-only deception filesystem.
-
-\- Deception scenarios.
-
-\- Filesystem testing and benchmarking.
-
-\- Windows compatibility.
-
-
-### Member 3 — SQL, Session Context & Telemetry
-
-- Synthetic, read-only SQL deception engine for employees, payroll, departments, projects, and tickets.
-- Ten-minute, session-isolated context storage using SQLite.
-- Persistent SQLite telemetry with event recording, retrieval, and health reporting.
-- Unit tests and integration handoff documentation.
-
-### Member 4 — Network & Dashboard Integration
-
-- Network monitoring and dashboard integration scaffolding.
-- Frontend and WebSocket integration entry points for the team demonstration.
-
-## 4. Repository Structure
-
-
-```text
-
-PhantomNet/
-
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ llm/
-
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ context.py
-
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ guardrails.py
-
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ lore.py
-
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ model.py
-
-Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ prompts.py
-
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ deception/
-
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ file\_generator.py
-
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ fuse\_fs.py
-
-Ã¢â€â€š   Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ path\_guard.py
-
-Ã¢â€â€š   Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ scenarios.py
-
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ evaluation/
-
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ tests/
-
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ docs/
-
-Ã¢â€Å“Ã¢â€â‚¬Ã¢â€â‚¬ README.md
-
-Ã¢â€â€Ã¢â€â‚¬Ã¢â€â‚¬ .gitignore
-
-```
-
-
-## 5. Setup and Installation
-
-
-### Prerequisites
-
-
-\- Python 3.10 or later.
-
-\- Ollama installed.
-
-\- Git.
-
-\- Qwen2.5 7B model.
-
-
-### Clone the repository
-
+Use Python 3.11 for the repository's reproducible environment:
 
 ```bash
-
-git clone https://github.com/iamlovelesh24/phantomnet-llm-honeypot.git
-
-cd phantomnet-llm-honeypot
-
-```
-
-
-### Create a virtual environment
-
-
-```bash
-
-python -m venv venv
-
-```
-
-
-Windows activation:
-
-
-```powershell
-
-.\\venv\\Scripts\\Activate.ps1
-
-```
-
-
-### Install dependencies
-
-
-Install the required Python packages and FUSE binding for your operating system.
-
-
-### Download the model
-
-
-```bash
-
-ollama pull qwen2.5:7b
-
-```
-
-
-Ensure Ollama is running before starting LLM evaluations.
-
-
-## 6. Running and Testing
-
-
-### Run prompt consistency evaluation
-
-
-```bash
-
-python -m evaluation.prompt\_consistency
-
-```
-
-
-### Run the complete test suite
-
-
-```bash
-
-python -m pytest -v
-
-```
-
-
-### Run individual tests
-
-
-```bash
-
-python -m pytest tests/test\_guardrails.py -v
-
-python -m pytest tests/test\_path\_guard.py -v
-
-python -m pytest tests/test\_fuse\_fs.py -v
-
-python -m pytest tests/test\_file\_generator\_validation.py -v
-
-```
-
-
-## 7. Safety and Security
-
-
-### LLM Safety
-
-
-\- Input validation.
-
-\- Output validation.
-
-\- Rejection of prohibited requests.
-
-\- Standard safety responses for invalid content.
-
-
-### Filesystem Safety
-
-
-\- Sandbox-restricted filesystem access.
-
-\- Parent-directory traversal protection.
-
-\- Path validation.
-
-\- Read-only deception filesystem behavior.
-
-
-## 8. Evaluation
-
-
-PhantomNet includes:
-
-\- Prompt consistency evaluation.
-
-\- Employee and project identity validation.
-
-\- Input and output safety testing.
-
-\- Filesystem path traversal testing.
-
-\- Synthetic file generation validation.
-
-\- FUSE filesystem testing.
-
-\- Filesystem performance benchmarking.
-
-
-## 9. Project Status
-
-
-Implementation, integration, testing, and documentation activities for Weeks 1Ã¢â‚¬â€œ4 have been completed.
-
-
-The full automated test suite passed 88 tests, and the final prompt consistency evaluation passed.
-
-
-## 10. Contributors
-
-Developed as part of the Infotact Solutions Generative AI Internship.
-
-- Member 1: LLM Integration and Evaluation.
-- Member 2: Generative FUSE Filesystem and Deception Shell.
-- Member 3: Synthetic SQL, Session Context, and Persistent Telemetry.
-- Member 4: Network Monitoring and Dashboard Integration.
-
-
-
-## 11. Disclaimer
-
-
-PhantomNet is an experimental cyber-deception project intended for controlled research, learning, and testing.
-
-
-It uses fictional organizational data and synthetic content. It is not intended to access, expose, or interact with real credentials, private records, or production systems.
-
-## 12. Local Dashboard and Live Telemetry
-
-Install the Python dependencies and start the local dashboard:
-
-```bash
-python -m pip install -r requirements.txt
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt pytest
+python -m pytest -q
 python -m integration.websocket
 ```
 
-Open http://127.0.0.1:8765. The dashboard displays recent SQLite telemetry and receives live updates over WebSocket port 8766. Use the built-in simulator to record allowlisted synthetic activities without requiring Ollama or a mounted FUSE filesystem.
+Open http://127.0.0.1:8765. The dashboard uses synthetic activity only and persists events in SQLite. It does not require Ollama or a mounted FUSE filesystem.
 
-Run `python -m pytest -q` before presenting the build as verified. The dashboard binds to loopback by default and is an unauthenticated demonstration service; do not expose it publicly. See [docs/dashboard.md](docs/dashboard.md) and [docs/deployment.md](docs/deployment.md) for the API contract, setup, and security boundary.
+For Windows Command Prompt, create the environment with `py -3.11 -m venv .venv` and activate it with `.venv\Scripts\activate.bat`.
+
+## Optional components
+
+- Install and start Ollama, then run `ollama pull qwen2.5:7b`, for LLM-backed content generation.
+- FUSE mounting requires a supported FUSE environment; use Linux/macOS or an appropriately configured WSL2 environment.
+- `requirements-vector.txt` contains an optional ChromaDB development dependency. The currently integrated session context implementation is SQLite-backed; ChromaDB semantic retrieval is not yet integrated.
+
+## Tests and verification
+
+Run `python -m pytest -q` and the compile command in [docs/deployment.md](docs/deployment.md). The most recent user-provided local screenshot showed 108 tests passing before the latest Member 4 behavior-assessment tests were added. Re-run the suite to establish the current count. No successful GitHub Actions status has yet been confirmed for the latest integration commits.
+
+## Deployment status
+
+The current deliverable is a **local demonstration**, not a production-ready or public deployment. The network module accepts normalized, allowlisted synthetic activity labels; it does not sniff packets or implement eBPF/iptables traffic routing. The dashboard is a lightweight browser JavaScript application, not a React build. See [docs/dashboard.md](docs/dashboard.md) and [docs/deployment.md](docs/deployment.md) for limitations and the remaining deployment checklist.
+
+## Safety
+
+Use fictional data and synthetic activity only. Do not connect real employee/customer data, production databases, credentials, or uncontrolled network traffic. The dashboard is unauthenticated and must remain bound to loopback.
