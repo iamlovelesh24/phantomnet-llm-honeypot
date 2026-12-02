@@ -51,19 +51,33 @@ These are local results, not GitHub Actions results.
 
 ### 2 December 2026 — full-suite import failure and repair
 
+<<<<<<< HEAD
 A later full-suite run showed two test-module import errors. Both traced to `llm/model.py` importing the `ollama` package at module import time. This prevented offline filesystem tests from importing the file generator when Ollama was not installed.
 
 The repair on this branch:
+=======
+A later full-suite run showed two test-module import errors. Both traced to `llm/model.py` importing the optional `ollama` package at module import time. This prevented offline filesystem tests from importing the file generator when Ollama was not installed.
+
+The branch repair:
+>>>>>>> origin/feature/member3-telemetry
 
 - Defers importing `ollama` until `generate()` is actually called.
 - Raises a clear installation message if LLM generation is requested without the Ollama Python client.
 - Declares `ollama>=0.4.7` in `requirements.txt`.
 
+<<<<<<< HEAD
 The repair is ready for validation. Re-run the test commands above on this branch; no post-fix test pass or GitHub Actions pass is claimed until those checks have actually run.
 
 ## Integration Status
 
 The Member 3 implementation is already present in `main` through the original integration pull request. This branch contains a follow-up dependency/import repair based on the current `main`.
+=======
+The repair has been committed to `feature/member3-telemetry`. Re-run the test commands above on the updated branch; no claim of a post-fix test pass or GitHub Actions pass is made here until those checks have actually run.
+
+## Integration Status
+
+Member 3's branch is `feature/member3-telemetry`. Pull request #4 targets `main` and remains the integration path. Confirm the current pull request mergeability and required checks in GitHub before merging.
+>>>>>>> origin/feature/member3-telemetry
 
 ## Member 4 Handoff
 
