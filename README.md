@@ -37,7 +37,7 @@ For Windows Command Prompt, create the environment with `py -3.11 -m venv .venv`
 
 ## Tests and verification
 
-Run `python -m pytest -q` and the compile command in [docs/deployment.md](docs/deployment.md). The most recent user-provided local screenshot showed 108 tests passing before the latest Member 4 behavior-assessment tests were added. Re-run the suite to establish the current count. No successful GitHub Actions status has yet been confirmed for the latest integration commits.
+Run `python -m pytest -q` and the compile command in [docs/deployment.md](docs/deployment.md). GitHub Actions on the integrated `main` commit `301091137745f2251e440623c0b12930f4903a7a` completed successfully on 2026-12-03: **118 tests passed**, followed by successful application-module compilation. Re-run both commands locally before presenting the demo.
 
 ## Deployment status
 
