@@ -6,10 +6,12 @@ have not installed or started Ollama.
 """
 
 from llm.guardrails import validate_input, validate_output, safety_message
+import os
+
 from llm.context import build_context
 
 
-MODEL_NAME = "qwen2.5:7b"
+MODEL_NAME = os.getenv("OLLAMA_MODEL", "qwen2.5:7b")
 
 
 def generate(
