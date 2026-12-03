@@ -43,3 +43,4 @@ jobs:
           database/sql_engine.py
           context/vector_store.py
           telemetry/service.py
+          network/interceptor.py
