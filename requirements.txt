@@ -1,0 +1,8 @@
+# Core runtime dependencies for the local PhantomNet demo.
+# SQLite is used for session context and telemetry; no external database is needed.
+
+# Local LLM client used by llm/model.py (LLM generation is optional at runtime).
+ollama>=0.4.7
+
+# Local dashboard live event transport.
+websockets>=12,<14

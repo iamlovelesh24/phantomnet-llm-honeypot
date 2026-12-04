@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>PhantomNet | Deception Operations</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/"><span class="brand-mark">P</span><span>PHANTOMNET<small>DECEPTION OPERATIONS</small></span></a>
+      <div class="connection"><i id="connection-dot"></i><span id="connection-label">Connecting…</span></div>
+    </header>
+    <section class="hero">
+      <div><p class="eyebrow">SECURITY OBSERVABILITY / LOCAL DEMO</p><h1>Threat activity overview</h1><p class="muted">Synthetic honeypot activity, session-aware telemetry and live event updates.</p></div>
+      <div class="hero-chip"><span class="pulse"></span> CONTROLLED ENVIRONMENT</div>
+    </section>
+    <section class="metrics" aria-label="Telemetry summary">
+      <article class="metric"><span>Total events</span><strong id="metric-events">—</strong><small>Persisted in SQLite</small></article>
+      <article class="metric"><span>High / critical</span><strong id="metric-high">—</strong><small>Elevated risk events</small></article>
+      <article class="metric"><span>Active sessions</span><strong id="metric-sessions">—</strong><small>In recent event window</small></article>
+      <article class="metric"><span>Telemetry status</span><strong id="metric-status">—</strong><small id="metric-database">Local service</small></article>
+    </section>
+    <section class="panel demo-panel">
+      <div class="panel-heading"><div><p class="eyebrow">SAFE EVENT GENERATOR</p><h2>Simulate an activity</h2></div><span class="tag">Synthetic data only</span></div>
+      <form id="event-form">
+        <label>Activity<select id="activity" required>
+          <option value="port_scan">Port scan · low</option><option value="host_discovery">Host discovery · low</option>
+          <option value="file_discovery">File discovery · low</option><option value="service_enumeration">Service enumeration · medium</option>
+          <option value="credential_probing">Credential probing · medium</option><option value="secret_key_discovery">Secret key discovery · high</option>
+          <option value="ransomware_activity">Ransomware activity · critical (simulation)</option>
+        </select></label>
+        <label>Session ID<input id="session-id" maxlength="80" required></label>
+        <label class="action-field">Action description<input id="action" maxlength="160" value="Simulated activity from dashboard" required></label>
+        <button type="submit" id="submit-event">Record demo event <span>→</span></button>
+      </form>
+      <p id="form-message" class="form-message" role="status">Events are synthetic and stored locally. No real network traffic is intercepted.</p>
+    </section>
+    <section class="panel events-panel">
+      <div class="panel-heading"><div><p class="eyebrow">LIVE TELEMETRY</p><h2>Recent events</h2></div><button class="subtle-button" id="refresh">Refresh ↻</button></div>
+      <div class="table-wrap"><table><thead><tr><th>TIME (UTC)</th><th>ACTIVITY</th><th>SESSION</th><th>RISK</th><th>SCORE</th><th>SKILL ESTIMATE</th><th>LIKELY OBJECTIVE</th></tr></thead><tbody id="events-body"><tr><td colspan="7" class="empty">Loading telemetry…</td></tr></tbody></table></div>
+      <div class="panel-footer"><span id="event-count">0 events shown</span><span>Auto-refresh via WebSocket · heuristic assessments only</span></div>
+    </section>
+    <footer>PHANTOMNET · Authorized defensive research only · Synthetic data</footer>
+  </main>
+  <script type="module" src="/src/App.js"></script>
+</body>
+</html>

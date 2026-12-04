@@ -1,0 +1,48 @@
+name: Python tests
+
+on:
+  push:
+    branches:
+      - main
+      - feature/member3-telemetry
+      - fix/member3-ollama-import
+      - feature/member3-dashboard-deployment
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pytest
+
+      - name: Run full test suite
+        run: python -m pytest -q
+
+      - name: Compile application and integration modules
+        run: >-
+          python -m py_compile
+          analysis/behavior.py
+          database/database.py
+          database/models.py
+          database/sql_engine.py
+          context/vector_store.py
+          telemetry/service.py
+          network/interceptor.py
+          integration/websocket.py
