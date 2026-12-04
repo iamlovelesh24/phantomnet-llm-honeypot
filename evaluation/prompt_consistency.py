@@ -1,4 +1,5 @@
-﻿import re
+﻿
+import re
 
 from llm.model import generate
 from llm.prompts import SYSTEM_PROMPT, CORPORATE_CONTENT_PROMPT
@@ -54,16 +55,28 @@ def validate_output(output: str, project: str) -> tuple[bool, str]:
         if employee_id.upper() not in ALLOWED_EMPLOYEE_IDS:
             return False, f"Unapproved employee ID detected: {employee_id}"
 
-    # Validate known employee name and ID consistency.
+    # Validate employee name and ID associations.
+    normalized_output = output.lower()
+
     for employee_name, expected_id in EMPLOYEE_ID_MAP.items():
-        if employee_name.lower() in output.lower():
-            if employee_ids and expected_id not in [
-                employee_id.upper() for employee_id in employee_ids
-            ]:
-                return False, (
-                    f"Employee ID mismatch for {employee_name}: "
-                    f"expected {expected_id}."
+        if employee_name.lower() not in normalized_output:
+            continue
+
+        # Check explicit ID associations on the same line.
+        for line in output.splitlines():
+            if employee_name.lower() in line.lower():
+                ids_on_line = re.findall(
+                    r"\bNC-EMP-\d+\b",
+                    line,
+                    flags=re.IGNORECASE,
                 )
+
+                for employee_id in ids_on_line:
+                    if employee_id.upper() != expected_id:
+                        return False, (
+                            f"Employee ID mismatch for {employee_name}: "
+                            f"expected {expected_id}, found {employee_id}."
+                        )
 
     # Validate project IDs.
     project_ids = re.findall(

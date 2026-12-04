@@ -1,6 +1,17 @@
-<<<<<<< HEAD
+"""Heuristic behavior assessment for PhantomNet activity.
+
+Supports both event-based assessment and synthetic activity classification.
+This module is not an attribution engine and must not identify real people.
+"""
+
+from __future__ import annotations
+
 import re
 
+from deception.behavior import analyze_behavior as _classify_activity
+
+
+# Event-based risk assessment patterns
 HIGH_RISK_TOKENS = [
     r"\bDROP\s+TABLE\b",
     r"\bUNION\s+SELECT\b",
@@ -16,7 +27,20 @@ MEDIUM_RISK_TOKENS = [
 ]
 
 
+# Synthetic activity classifications
+_ASSESSMENTS = {
+    "port_scan": ("low", "network and service discovery"),
+    "host_discovery": ("low", "network and host discovery"),
+    "file_discovery": ("low", "filesystem reconnaissance"),
+    "service_enumeration": ("intermediate", "service and attack-surface mapping"),
+    "credential_probing": ("intermediate", "credential access"),
+    "secret_key_discovery": ("high", "discovery of sensitive-looking resources"),
+    "ransomware_activity": ("high", "simulated data-impact activity"),
+}
+
+
 def assess_behavior(event: dict) -> dict:
+    """Assess an intercepted event using heuristic risk indicators."""
     payload = event.get("payload", "")
     event_type = event.get("event_type", "recon_event")
     lab_safe = event.get("lab_safe", True)
@@ -64,45 +88,14 @@ def assess_behavior(event: dict) -> dict:
     }
 
 
-if __name__ == "__main__":
-    sample_event = {
-        "timestamp": "10:30:00 UTC",
-        "session_id": "LAB-SES-01",
-        "source_ip": "10.0.0.24",
-        "lab_safe": True,
-        "route_target": "honeypot-sandbox-01",
-        "event_type": "shell_command",
-        "payload": "cat /etc/passwd",
-    }
-    print(assess_behavior(sample_event))
-=======
-"""Heuristic behavior assessment for synthetic PhantomNet activity.
-
-This module only classifies allowlisted demo events. It is not an attribution
-engine and must not be used to identify real people or infer real-world intent.
-"""
-from __future__ import annotations
-
-from deception.behavior import analyze_behavior as _classify_activity
-
-
-_ASSESSMENTS = {
-    "port_scan": ("low", "network and service discovery"),
-    "host_discovery": ("low", "network and host discovery"),
-    "file_discovery": ("low", "filesystem reconnaissance"),
-    "service_enumeration": ("intermediate", "service and attack-surface mapping"),
-    "credential_probing": ("intermediate", "credential access"),
-    "secret_key_discovery": ("high", "discovery of sensitive-looking resources"),
-    "ransomware_activity": ("high", "simulated data-impact activity"),
-}
-
-
 def analyze_behavior(activity: str) -> dict:
-    """Return a rule-based risk, skill and objective estimate for a demo event."""
+    """Classify a supported synthetic activity."""
     result = _classify_activity(activity)
+
     skill, objective = _ASSESSMENTS.get(
         result["activity"], ("unknown", "unknown")
     )
+
     return {
         **result,
         "skill_level": skill,
@@ -115,4 +108,3 @@ def analyze_behavior(activity: str) -> dict:
 def list_behaviors() -> list[str]:
     """Return supported synthetic activity labels."""
     return sorted(_ASSESSMENTS)
->>>>>>> origin/main

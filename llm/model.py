@@ -5,10 +5,10 @@ filesystem, validation, and other offline tests importable on machines that
 have not installed or started Ollama.
 """
 
-from llm.guardrails import validate_input, validate_output, safety_message
 import os
 
 from llm.context import build_context
+from llm.guardrails import validate_input, validate_output, safety_message
 
 
 MODEL_NAME = os.getenv("OLLAMA_MODEL", "qwen2.5:7b")
@@ -50,7 +50,15 @@ def generate(
 
     messages.append({"role": "user", "content": prompt})
 
-    response = chat(model=MODEL_NAME, messages=messages)
+    response = chat(
+        model=MODEL_NAME,
+        messages=messages,
+        options={
+            "temperature": 0,
+            "seed": 42,
+        },
+    )
+
     content = response["message"]["content"]
 
     if not validate_output(content):

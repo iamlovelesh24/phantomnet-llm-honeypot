@@ -1,3 +1,4 @@
+
 """
 PhantomNet prompt templates.
 
@@ -44,7 +45,6 @@ CORPORATE TERMINOLOGY:
 
 LORE RULES:
 {LORE_RULES}
-
 
 STRICT CONSISTENCY RULES:
 
@@ -107,6 +107,18 @@ STRICT CONSISTENCY RULES:
     a real company.
 
 21. Do not provide instructions for attacking real systems.
+
+22. Every employee name must be paired with their exact
+    employee ID from the approved employee roster.
+
+23. Never associate one employee's ID with another
+    employee's name.
+
+24. If multiple employees are mentioned, preserve each
+    employee's correct name, role, department, and ID.
+
+25. If an employee ID cannot be verified, do not guess.
+    State that it is not specified in PhantomNet lore.
 
 The goal is realistic INTERNAL FICTIONAL CONTENT,
 not realistic real-world personal information.
@@ -187,6 +199,17 @@ projects, IDs, and corporate terminology.
 Do not invent new employees, project names, project IDs,
 employee IDs, dates, phone numbers, email addresses,
 physical addresses, or external organizations.
+
+Every employee name must be paired with their exact
+employee ID from the approved employee roster.
+
+Never associate one employee's ID with another
+employee's name.
+
+If multiple employees are mentioned, preserve each
+employee's correct name, role, department, and ID.
+
+If an employee ID cannot be verified, do not guess.
 
 If information is not available in the lore, state:
 
