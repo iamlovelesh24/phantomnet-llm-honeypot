@@ -3,7 +3,7 @@ import re
 from datetime import datetime, timezone
 from urllib.parse import urlsplit
 
-from deception.behavior import analyze_behavior
+from analysis.behavior import analyze_behavior
 from telemetry import service
 
 

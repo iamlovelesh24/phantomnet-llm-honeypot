@@ -9,7 +9,24 @@ PhantomNet simulates the fictional NexusCore organization using local LLM genera
 - **Member 1 — LLM, lore and prompts:** Ollama/Qwen2.5 integration, fictional company lore, prompt templates, context-aware generation, safety guardrails and consistency evaluation.
 - **Member 2 — Generative filesystem:** read-only FUSE filesystem, synthetic file generation, deception scenarios and path sandboxing.
 - **Member 3 — SQL, context and telemetry:** synthetic read-only SQL, SQLite session context with a 10-minute TTL, and persistent SQLite telemetry.
-- **Member 4 — Dashboard and behavior analysis:** local HTTP/WebSocket dashboard, allowlisted synthetic activity adapter, heuristic skill/objective assessment and integration documentation.
+- **Member 4 — Dashboard and behavior analysis:** Local HTTP/WebSocket dashboard, live threat timeline, interactive attack map with animated connections, severity-based threat indicators, event generator, activity and severity guides, allowlisted synthetic activity adapter, heuristic skill/objective assessment and integration documentation.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Simulated Security Activity] --> B[Activity Adapter]
+    B --> C[Behavior Analysis]
+    C --> D[Telemetry Storage]
+    D --> E[HTTP / WebSocket Backend]
+    E --> F[Security Dashboard]
+
+    G[Ollama / Qwen2.5] --> H[LLM Integration]
+    H --> I[Prompt Templates and Guardrails]
+    I --> J[Generative Deception]
+
+    K[Deception Scenarios] --> L[Read-only FUSE Filesystem]
+    J --> L
 
 ## Quick start (local dashboard)
 
@@ -38,6 +55,18 @@ For Windows Command Prompt, create the environment with `py -3.11 -m venv .venv`
 ## Tests and verification
 
 Run `python -m pytest -q` and the compile command in [docs/deployment.md](docs/deployment.md). GitHub Actions on the integrated `main` commit `301091137745f2251e440623c0b12930f4903a7a` completed successfully on 2026-12-03: **118 tests passed**, followed by successful application-module compilation. Re-run both commands locally before presenting the demo.
+
+## Dashboard features
+
+- Real-time simulated threat event timeline using WebSocket updates.
+- Interactive attack map with animated connections between simulated sources and the honeypot.
+- Severity-based threat indicators (Low, Medium, High and Critical).
+- Dashboard metrics and activity visualizations.
+- Event generator for controlled synthetic security scenarios.
+- Session-based event tracking.
+- Activity Guide explaining simulated attack behaviours.
+- Severity Guide explaining threat risk levels.
+- Manual dashboard refresh and live event updates.
 
 ## Deployment status
 
